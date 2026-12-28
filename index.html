@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>可視化ミートアップ図解</title>
+<meta name="claude:search" content="Data Visualization Japan meetup 2026 の3講演を、高校生・新卒・データサイエンティストの3つの読み方で切り替えて読める図解ダイジェスト。動画の見どころへの時刻リンク、スライドのページへのリンク、描き起こしの図とグラフを載せた、黄色と黒の1ページのイベントレポート。">
+<meta name="description" content="Data Visualization Japan meetup 2026の3講演を、高校生・新卒・データサイエンティストの3つの視点で図解した非公式ダイジェスト。">
+<link rel="canonical" href="https://rimgo.github.io/dataviz-meetup-2026-digest/">
+<meta property="og:type" content="article"><meta property="og:title" content="作るのはAI。何を見せるかは、人。"><meta property="og:description" content="Data Visualization Japan meetup 2026の3講演を、高校生・新卒・データサイエンティストの3つの視点で図解した非公式ダイジェスト。"><meta property="og:url" content="https://rimgo.github.io/dataviz-meetup-2026-digest/"><meta property="og:image" content="https://rimgo.github.io/dataviz-meetup-2026-digest/thumb.png"><meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f1f3f5);--sub:light-dark(#4d5863,#aeb8c2);--soft:light-dark(#eef0f2,#1d242b);--line:light-dark(#c9cfd5,#3a444e);--mute:light-dark(#8d99a5,#6d7985);--y:#ffd84a;--k:#101418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;word-break:auto-phrase;overflow-wrap:anywhere}
+.band{padding:clamp(28px,4.5vw,60px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+h1,h2,h3,p,ul,ol,figure{margin:0}h1{font-size:clamp(32px,5vw,52px);font-weight:900;line-height:1.15}
+h2{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.3}h3{font-size:19px;font-weight:900;line-height:1.45}
+a{color:inherit;text-underline-offset:3px}.small,figcaption{font-size:14px;color:var(--sub);line-height:1.6}
+svg{display:block;width:100%;height:auto}svg text{font-family:inherit;font-weight:700}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--y);color:var(--k)}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(30px,3.7vw,46px)}.hero p{margin-top:16px}.hero .small,.hero figcaption{color:#3b3410}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero band"><div class="in"><div>
+<h1>作るのはAI。<br>何を見せるかは、人。</h1>
+<p>同じデータでも、表で渡すか図で渡すかで、AIの答えは変わります。Data Visualization Japan meetup 2026(12月28日配信)の3講演を、読む人に合わせて図解しました。</p>
+<p class="small">動画の自動字幕と公開スライドをもとにした非公式のまとめです。図はすべて描き起こしで、登壇者のスライドの複製ではありません。</p>
+</div><figure><svg id="hero" viewBox="0 0 560 330" role="img" aria-label="左に数字の表、右に同じ数字を点で打った星形の散布図"></svg><figcaption>左の数字と右の点は同じデータです(説明用に作った142点)。</figcaption></figure></div></header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--k);padding:8px max(5vw,16px)}.tabs div{max-width:1160px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tabs button{min-height:48px;border:0;border-radius:8px;background:#2b333b;color:#fff;font:700 15px/1.25 inherit;font-family:inherit;cursor:pointer;padding:6px}
+.tabs button[aria-selected=true]{background:var(--y);color:var(--k)}.tabs button:focus-visible{outline-color:#fff}
+.sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px clamp(24px,4vw,56px);padding-block:36px;border-top:2px solid var(--ink)}
+.sec>div>*+*{margin-top:12px}.lead{margin:12px 0 32px;max-width:44em}
+.src{display:flex;flex-wrap:wrap;gap:8px}.src a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:22px;background:var(--soft);font-size:14px;font-weight:700;text-decoration:none}.src a:hover{background:var(--y);color:var(--k)}
+.fig{background:var(--soft);border-radius:12px;padding:clamp(14px,2.4vw,26px)}.fig>*+*{margin-top:14px}.fig{align-self:start}
+.bars{display:grid;gap:10px}.bar{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:14px;line-height:1.35}.bar i{display:block;height:22px;background:light-dark(#dce0e4,#2d363f);border-radius:0 4px 4px 0}.bar i b{display:block;height:100%;background:var(--mute);border-radius:0 4px 4px 0;transition:width .3s}.bar.hi i b{background:light-dark(#101418,#ffd84a)}.bar.hi{font-weight:700}.bar span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--bg);border-radius:8px;padding:14px;font-size:15px;line-height:1.6}.card.y{background:var(--y);color:var(--k)}.card b{display:block;font-size:16px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{min-height:44px;padding:6px 16px;border:2px solid var(--ink);border-radius:8px;background:none;color:inherit;font:700 15px/1.2 inherit;font-family:inherit;cursor:pointer}.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.try{background:var(--y);color:var(--k);border-radius:12px;padding:clamp(18px,3vw,30px)}.try p,.try ul{margin-top:8px}
+ul{padding-left:1.2em}li+li{margin-top:8px}
+@media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr)}.tabs button{font-size:14px}.bar{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 4.6em}}
+@media(max-width:600px){.fig{overflow-x:auto}.fig svg{min-width:440px}.fig svg.fit{min-width:0}}
+@media(max-width:480px){.steps.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav class="tabs" aria-label="読者を選ぶ"><div role="tablist">
+<button role="tab" id="t-highschool" aria-controls="p-highschool">高校生</button><button role="tab" id="t-newgrad" aria-controls="p-newgrad">新卒</button><button role="tab" id="t-datascience" aria-controls="p-datascience">データサイエンティスト</button></div></nav>
+
+<main class="band"><div class="in">
+<section id="p-highschool" role="tabpanel" aria-labelledby="t-highschool">
+<h2>グラフは「好き」から読める</h2><p class="lead">マンガ、地図、まちがい探し。3つの話はどれも「見て、なぜ?と考える」ところから始まります。</p>
+
+<div class="sec"><div><h3>マンガのページ数には、理由がある</h3><p>Kakeamiさんがマンガ1話のページ数を数えると、いちばん多いのはジャンプが19ページ、サンデーが18ページでした。</p><p>1ページの差で、話の終わる位置が変わります。左で終わると次の右ページが1枚余り、おまけや企画を入れられます。マンガを知っている人ほど、数字の意味に気づけます。</p>
+<p class="src"><a data-t="35:06">動画 35:06</a><a data-t="38:55">動画 38:55 余る理由</a></p></div>
+<figure class="fig"><svg viewBox="0 0 560 330" role="img" aria-label="18ページの話は右ページで終わり左から次の話が始まる。19ページの話は左ページで終わり次の右ページが余る">
+<g fill="var(--ink)" font-size="17"><text x="0" y="20">18ページの話(サンデーに多い)</text><text x="0" y="186">19ページの話(ジャンプに多い)</text></g>
+<g stroke="var(--ink)" stroke-width="2"><g fill="var(--bg)"><path d="M150 36h110v112H150z"/><path d="M260 36h110v112H260z"/><path d="M20 202h110v112H20z"/><path d="M320 202h110v112H320z"/><path d="M430 202h110v112H430z"/></g><path d="M130 202h110v112H130z" fill="#ffd84a"/></g>
+<g text-anchor="middle" font-size="15" fill="var(--ink)"><text x="205" y="84">次の話</text><text x="205" y="106">1ページ目</text><text x="315" y="84">18ページ目</text><text x="315" y="106">おわり</text><text x="75" y="250">次の話</text><text x="75" y="272">1ページ目</text><text x="375" y="250">19ページ目</text><text x="375" y="272">おわり</text><text x="485" y="262">18ページ目</text></g>
+<g text-anchor="middle" font-size="15" fill="#101418"><text x="185" y="250">余り</text><text x="185" y="272">おまけ・企画</text></g>
+<path d="M308 258H254m10-7-10 7 10 7" fill="none" stroke="var(--ink)" stroke-width="2.5"/></svg><figcaption>右のページから左へ読みます。多くの話は左ページから始まります。</figcaption></figure></div>
+
+<div class="sec"><div><h3>プログラムはAI、決めたのは本人</h3><p>加藤さんは、空から見た日本の「今」の景色や、東京の地下鉄の3D地図を作りました。コードは1行も書いていません。</p><p>ただし、ネットにない駅の深さは図書館まで調べに行っています。AIも、ネットにない資料は読めないからです。</p>
+<p class="src"><a data-t="1:22:44">動画 1:22:44 空からの景色</a><a data-t="1:40:54">動画 1:40:54 地下鉄を走る</a></p></div>
+<div class="fig"><div class="two"><div class="card"><b>AIに任せた</b>プログラムを書く<br>計算する<br>データを処理する</div><div class="card y"><b>自分で決めた</b>何を見せるか<br>どう描くか<br>数字は正しいか</div></div><p class="small">自分で決めた3つが、作品の「らしさ」になります。</p></div></div>
+
+<div class="sec"><div><h3>AIも、まちがった枠につられる</h3><p>丹野さんは、写真の変わった場所をAIに答えさせました。変わっていない場所を枠で囲むと、正解が減りました。</p><p>ボタンを押して、枠の位置と正解数を比べてみてください。右の絵では、波の中に黒い岩が現れています。</p>
+<p class="src"><a data-t="2:45:43">動画 2:45:43 まちがい探しに挑戦</a><a data-s="53">スライド p.53</a></p></div>
+<div class="fig"><div class="pick" id="pick"><button id="f0" data-f="0">枠なし</button><button id="f1" data-f="1">正しい枠</button><button id="f2" data-f="2">まちがった枠</button></div>
+<svg class="fit" viewBox="0 0 560 210" role="img" aria-label="海と山の絵。右の絵だけ波の中に黒い岩がある"><defs><g id="sea"><path d="M0 0h270v180H0z" fill="#bfe0ee"/><path d="M30 104 112 34q14-8 28 0l100 70z" fill="#5a7390"/><path d="M88 55l24-21q14-8 28 0l28 20-16 8-14-8-14 12-14-10z" fill="#fff"/><path d="M0 100h270v80H0z" fill="#2f6f93"/><path d="M0 132q22-14 45 0t45 0 45 0 45 0 45 0 45 0v14q-22-12-45 0t-45 0-45 0-45 0-45 0-45 0z" fill="#fff"/><path d="M0 160q34-10 68 0t68 0 68 0 68 0v20H0z" fill="#e3d3a4"/></g></defs>
+<use href="#sea"/><use href="#sea" x="290"/><path d="M476 146q4-20 18-22 16 0 22 22z" fill="#15191d"/><rect id="frm" fill="none" stroke="#e3201b" stroke-width="5"/><g fill="var(--ink)" font-size="20" text-anchor="middle"><text x="135" y="202">変わる前</text><text x="425" y="202">変わった後</text></g></svg>
+<div class="bars" id="fb"></div><p class="small">4つのAI × 写真13問 = 52回のうち、場所を当てた回数。絵は説明用です。</p></div></div>
+
+<div class="try"><h3>やってみよう</h3><p>好きな作品やスポーツの数字を10個集めてグラフにします。いちばん目立つ1点を選び、「なぜこうなった?」と友だちに説明してみてください。</p></div>
+</section>
+
+<section id="p-newgrad" role="tabpanel" aria-labelledby="t-newgrad">
+<h2>明日の資料が変わる、3つの習慣</h2><p class="lead">確かめてから出す。判断は手放さない。AIに要約される前提で作る。どれも今日から使えます。</p>
+
+<div class="sec"><div><h3>変な数字は、まず集計期間を疑う</h3><p>Kakeamiさんの集計事例では、ONE PIECEの放送は783話でした。実際は1000話を超えています。集計が2017年9月で終わっていたためです。</p><p>高橋留美子作品が少なく見えたのも、旧テレビ版の放送開始が集計期間より前だったことが一因です。</p><p><strong>提出前の確認:</strong>知っている事実と合うか。期間はいつからいつまでか。対象に漏れはないか。</p>
+<p class="src"><a data-t="27:47">動画 27:47</a></p></div>
+<figure class="fig"><svg viewBox="0 0 560 250" role="img" aria-label="集計期間1990年から2017年と、作品の放送期間のずれ"><rect x="208" y="34" width="296" height="176" fill="#ffd84a"/><text x="356" y="24" text-anchor="middle" font-size="16" fill="var(--ink)">集計した期間</text>
+<g id="tl"></g></svg><figcaption>黄色の外は数えられていません。期間前に始まった旧テレビ版2作は対象外です。棒の開始・終了年は講演外の一般情報で補った目安です。</figcaption></figure></div>
+
+<div class="sec"><div><h3>AIに渡すのは作業、残すのは判断</h3><p>加藤さんの3作品は、実装をすべてAIに任せています。自分で決めたことは、作品ごとに違いました。</p><p>画像生成AIに路線図を描かせると、駅の並びが違ったり、海に謎の島が出たりしました。そこで地形データから描く方法に変えています。</p>
+<p class="src"><a data-t="1:27:37">動画 1:27:37 AIの誤り</a><a data-t="1:47:17">動画 1:47:17 振り返り</a></p></div>
+<div class="fig"><div class="bars" style="gap:12px"><div class="card"><b>何を見せるか</b>空から見る日本の季節。雲で隠れる雪も、9種類の公開データから組み立てた。</div><div class="card"><b>どう描くか</b>鳥瞰図風の路線図。高さを4.5倍に強調し、奥の山まで画面に収めた。</div><div class="card"><b>数字は確かか</b>地下鉄の3D地図。建設記録の図面を自分の目で読み、図書館でも調べた。</div></div></div></div>
+
+<div class="sec"><div><h3>資料は、AIにも読まれる</h3><p>上司が先にAIの要約を読むなら、AIが読み違えない形も大切です。3D棒グラフを2Dに直すだけで、AIは全問正解になりました。</p><p>一方、注目させたい線だけに色を付けると、4つのAIのうち3つが順位を間違えました。人向けの工夫が、いつもAIに効くわけではありません。</p>
+<p class="src"><a data-t="2:36:07">動画 2:36:07</a><a data-s="42">スライド p.42</a></p></div>
+<div class="fig"><h3>棒グラフの読み取り正解数(36問中)</h3><div class="bars" data-b='[["3D",20,36],["2D",36,36,1]]'></div>
+<h3>何を伝えたいかで選ぶ</h3><div class="two"><div class="card y"><b>傾向・形・位置</b>図で見せる</div><div class="card y"><b>正確な数値</b>表で残す</div></div></div></div>
+
+<div class="sec"><div><h3>大きな仕事も、10分から</h3><p>Kakeamiさんは仕事・大学院・子育てと並行し、約1161時間で上下巻を書きました。1回の作業は、10分と50〜60分あたりに山がありました。</p><p>執筆が終わってからの構成・校正にも約108時間。書き終わりは、完成ではありません。</p>
+<p class="src"><a data-t="47:55">動画 47:55</a><a data-t="1:00:11">動画 1:00:11 学び</a></p></div>
+<div class="fig"><h3>本ができるまでの時間</h3><div class="bars" data-u="時間" data-b='[["企画",18,900],["原稿執筆",900,900,1],["構成・校正",108,900],["告知・練習問題",60,900]]'></div><p class="small">いずれも約。試作などの時間は含みません。</p></div></div>
+</section>
+
+<section id="p-datascience" role="tabpanel" aria-labelledby="t-datascience">
+<h2>VLMの読解力は、形式とタスクで変わる</h2><p class="lead">丹野さんの検証はGemini、DeepSeek V4.1 Flash、Qwen 4 35B A3B、Inkling 2 Miniの4モデル。効果の向きは示唆的ですが、標本は小さめです。</p>
+
+<div class="sec"><div><h3>形は図、個別値は表</h3><p>Datasaurus Dozenの13形状では、図だけの入力が最多正解でした。出力トークンの中央値は7,181から694へ、応答時間は42秒から8.2秒へ減っています。</p><p>ただし画像の入力トークンは含まれず、総コストは比べられません。時系列の傾向は形式でほぼ差がなく、個別値は表が全問正解です。</p>
+<p class="src"><a data-t="2:20:48">動画 2:20:48</a><a data-s="21">スライド p.21</a><a data-s="23">スライド p.23</a><a data-s="25">スライド p.25</a></p></div>
+<div class="fig"><h3>点の形(52件)</h3><div class="bars" data-b='[["CSV",35,52],["CSV+図",42,52],["図だけ",45,52,1]]'></div><h3>時系列の傾向・変化(60件)</h3><div class="bars" data-b='[["CSV",50,60],["CSV+図",51,60],["図だけ",50,60]]'></div><h3>時系列の個別値(60件)</h3><div class="bars" data-b='[["CSV",60,60,1],["CSV+図",60,60,1],["図だけ",56,60]]'></div></div></div>
+
+<div class="sec"><div><h3>「7件増」の中身は、改善9と悪化2</h3><p>CSVに図を添えると35件が42件に増えましたが、逆に外した組もあります。符号検定ではp≈0.065(両側、このまとめでの独自計算)。同じモデルと形状の繰り返しで独立でもなく、断定は避けたいところです。</p><p>DeepSeekは「142点」と伝えると、星形を4回中3回「恐竜」と答えました。伏せると0回。有名データの学習が混ざった可能性があります。</p>
+<p class="src"><a data-t="2:15:41">動画 2:15:41</a><a data-s="22">スライド p.22</a><a data-s="19">スライド p.19</a></p></div>
+<figure class="fig"><svg viewBox="0 0 560 150" role="img" aria-label="52組の内訳。両方正解33、改善9、悪化2、両方不正解8"><g id="pair"></g></svg><figcaption>同じ形・同じモデルの52組。1マスが1組です。</figcaption></figure></div>
+
+<div class="sec"><div><h3>人が苦手な面積を、VLMは計算で解く</h3><p>面積の誤差は、位置と同程度まで小さくなりました。推論の記録が残る30件すべてに、直径や半径を表す語と2乗の表現があります。ただし、内部でどう認識したかまでは分かりません。</p><p>人の知覚研究の順位を、そのままVLM向けの設計指針にはできません。</p>
+<p class="src"><a data-t="2:34:32">動画 2:34:32</a><a data-s="34">スライド p.34</a></p></div>
+<div class="fig"><h3>割合の読み取り誤差(平均絶対誤差、ポイント)</h3><div class="bars" data-u="pt" data-b='[["位置",1.2,5],["面積",1.4,5,1],["長さ",2.2,5],["色の濃淡",4.1,5],["角度",4.2,5]]'></div>
+<svg viewBox="0 0 560 130" role="img" aria-label="直径の比0.61を2乗すると面積の比0.37"><circle cx="70" cy="65" r="59" fill="var(--mute)"/><circle cx="190" cy="65" r="36" fill="#ffd84a" stroke="#101418"/><g fill="var(--ink)" font-size="18"><text x="256" y="58">直径の比 144 ÷ 236 ≈ 0.61</text><text x="256" y="90">面積の比 0.61² ≈ 0.37</text></g></svg></div></div>
+
+<div class="sec"><div><h3>注釈は、正解にも誤答にも引っ張る</h3><p>折れ線では、誤った枠で外れたのが5件、逆に正解へ変わったのは0件でした。</p><p>写真では、正しい枠で場所を当てた51件のうち13件が、変化の説明では部分正解か不正解でした。位置の正答だけを精度とみなすのは危険です。</p><p>枠や見出しを外しても同じ答えになるかを、評価に加える価値があります。</p>
+<p class="src"><a data-t="2:54:47">動画 2:54:47</a><a data-s="55">スライド p.55</a><a data-s="61">スライド p.61</a></p></div>
+<div class="fig"><h3>写真の変化位置(52件)</h3><div class="bars" data-b='[["枠なし",42,52],["正しい枠",51,52],["誤った枠",37,52,1]]'></div><h3>折れ線の変化時点(24件)</h3><div class="bars" data-b='[["強調なし",22,24],["正しい枠",23,24],["誤った枠",17,24,1]]'></div></div></div>
+
+<div class="sec"><div><h3>探索の質は、前処理と領域知識で決まる</h3><p>Kakeamiさんは、可視化の前に基礎分析を挟みます。マンガ7,635作品とアニメ5,370作品の対応データはなく、候補を出したあと目視で確定しました。</p><p>ページ数の分布は、ビン幅を2ページから1ページにして初めて、奇数と偶数の偏りが見えます。</p>
+<p class="src"><a data-t="52:31">動画 52:31 名寄せ</a><a data-t="36:51">動画 36:51 ビン幅</a></p></div>
+<div class="fig"><div class="two steps"><div class="card"><b>1. 取得</b>MADBのデータを版を固定して取得(JSON)</div><div class="card"><b>2. 前処理</b>必要な項目だけをCSVに整理</div><div class="card y"><b>3. 基礎分析</b>件数・期間・ユニーク数・統計量で注意点を把握</div><div class="card"><b>4. 可視化</b>Plotlyで描き、領域知識と照合して前の工程に戻る</div></div><p class="small">全工程はDockerとJupyter Bookで公開されています。</p></div></div>
+
+<div class="try"><h3>引用する前の注意</h3><ul><li>自由記述の採点役もLLM(GPT-6 Luna)です。</li><li>集計は初回の回答が基本で、温度などを固定した再現性の検証は「やりきれていない」と質疑で説明がありました。</li><li>3D以外の表現変更は変更前から36問中35問以上正解で、天井効果により差が出にくい条件です。</li></ul><p class="src" style="margin-top:14px"><a data-t="3:03:12" style="background:#fff;color:#101418">動画 3:03:12 再現性の質疑</a></p></div>
+</section>
+</div></main>
+
+<style>
+.vid{background:var(--k);color:#fff}.vid .small{color:#b9c2cb}.talk{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px 32px;padding-block:24px;border-top:1px solid #46505a}.talk h3 a{color:var(--y)}
+.track{display:flex;gap:3px;margin:22px 0 28px}.track a{display:flex;align-items:center;min-height:56px;background:#2b333b;color:#fff;padding:6px 10px;font-size:14px;font-weight:700;line-height:1.3;text-decoration:none}.track a:nth-child(2n+1){background:var(--y);color:var(--k)}
+.clips{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:4px 24px}.clips li{margin:0}.clips a{display:grid;grid-template-columns:4.6em minmax(0,1fr);min-height:44px;padding:8px 0;font-size:15px;line-height:1.5;text-decoration:none}.clips a:hover{text-decoration:underline}.clips b{color:var(--y);font-variant-numeric:tabular-nums}.vid a:focus-visible{outline-color:#fff}
+@media(max-width:760px){.talk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="vid band"><div class="in"><h2>3時間の動画を、見どころから見る</h2><p class="small" style="margin-top:8px">時刻を押すと、YouTubeのその場面が開きます。</p>
+<div class="track"><a data-t="13:25" style="flex:54">Kakeamiさん 約54分</a><a data-t="1:07:29" style="flex:49">加藤さん 約49分</a><a data-t="1:56:56" style="flex:70">丹野さん 約70分</a></div><div id="talks"></div>
+<p class="small" style="border-top:1px solid #46505a;padding-top:20px">出典:<a href="https://www.youtube.com/watch?v=WHod31jQzBU">配信アーカイブ</a>、<a href="https://speakerdeck.com/negi111111/dvjm2026">丹野さんの発表スライド</a>、<a href="https://peatix.com/event/5333782/view">イベントページ</a>。自動字幕には誤変換があるため、引用の際は元の動画で確認してください。</p></div></section>
+
+<script>{
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const talks=[["Kakeamiさん","マンガ・アニメ・ゲームで可視化を学ぶ本","13:25",[["26:52","アニメ話数を原作者別に比べる"],["36:51","ジャンプは奇数、サンデーは偶数"],["43:46","雑誌の値段に石油危機が見える"],["47:55","1161時間の内訳"],["52:31","作品の対応づけを目視で"]]],
+["加藤 創さん","AIに任せたこと、自分で決めたこと","1:07:29",[["1:17:29","飛行機の窓から生まれた作品"],["1:21:19","AIとの最初のやり取り"],["1:27:37","生成画像の路線図の誤り"],["1:39:24","図書館で一次資料を探す"],["1:50:42","仕事はなくなるのか"]]],
+["丹野 良介さん","その可視化は、AIにも伝わっているか","1:56:56",[["2:11:00","142個の点の形を想像する"],["2:15:41","星を恐竜と答えたAI"],["2:34:32","円の面積をどう比べたか"],["2:41:40","色を絞ると読み違いが増えた"],["2:54:47","誤った枠につられる"],["2:59:37","まとめ"]]]];
+$('#talks').innerHTML=talks.map(([n,d,t,c])=>`<div class="talk"><div><h3><a data-t="${t}">${n}</a></h3><p class="small">${d}</p></div><ul class="clips">${c.map(([a,b])=>`<li><a data-t="${a}"><b>${a}</b><span>${b}</span></a></li>`).join('')}</ul></div>`).join('');
+$$('[data-t]').forEach(a=>a.href='https://www.youtube.com/watch?v=WHod31jQzBU&t='+a.dataset.t.split(':').reduce((s,x)=>s*60+ +x,0)+'s');
+$$('[data-s]').forEach(a=>a.href='https://speakerdeck.com/negi111111/dvjm2026?slide='+(a.dataset.s-1));
+const bar=(l,v,m,h,u)=>`<div class="bar${h?' hi':''}"><span>${l}</span><i><b style="width:${v/m*100}%"></b></i><span>${u?v+u:v+'/'+m}</span></div>`;
+$$('[data-b]').forEach(e=>e.innerHTML=JSON.parse(e.dataset.b).map(r=>bar(r[0],r[1],r[2],r[3],e.dataset.u)).join(''));
+// hero: 142 points along a star outline
+const V=[...Array(10)].map((_,i)=>{const r=i%2?46:112,a=-Math.PI/2+i*Math.PI/5;return[r*Math.cos(a),r*Math.sin(a)]});
+const P=[...Array(142)].map((_,i)=>{const s=i/142*10,k=Math.floor(s),f=s-k,a=V[k],b=V[(k+1)%10];return[400+a[0]+(b[0]-a[0])*f+Math.sin(i*7.3)*2,170+a[1]+(b[1]-a[1])*f+Math.cos(i*5.1)*2]});
+const rows=[0,17,34,51,68,85,102,119];
+$('#hero').innerHTML='<path d="M4 6h196v318H4z" fill="#fff" stroke="#101418" stroke-width="3"/><path d="M4 6h196v38H4z" fill="#101418"/><g font-size="17" fill="#fff" text-anchor="middle"><text x="54" y="31">x</text><text x="150" y="31">y</text></g><g font-size="17" fill="#101418" text-anchor="middle">'+rows.map((r,i)=>`<text x="54" y="${74+i*28}">${(P[r][0]-260).toFixed(1)}</text><text x="150" y="${74+i*28}">${(320-P[r][1]).toFixed(1)}</text>`).join('')+'<text x="102" y="306">…全142行</text></g><path d="M212 165h28m-11-10 11 10-11 10" fill="none" stroke="#101418" stroke-width="4"/><path d="M256 6h300v318H256z" fill="#fff" stroke="#101418" stroke-width="3"/>'+P.map(([x,y])=>`<circle cx="${x.toFixed(1)}" cy="${(y+6).toFixed(1)}" r="4" fill="#101418"/>`).join('');
+// timeline 1980-2027
+const X=y=>100+(y-1980)/47*440*.98;
+{const r=$('.vid')&&document.querySelector('#p-newgrad svg rect');r.setAttribute('x',X(1990));r.setAttribute('width',X(2017.75)-X(1990));r.nextElementSibling.setAttribute('x',(X(1990)+X(2017.75))/2)}
+const T=[["旧うる星やつら",1981.8,1986.2],["旧らんま1/2",1989.3,1992.7],["ONE PIECE",1999.8,2027]];
+$('#tl').innerHTML=T.map(([n,a,b],i)=>{const y=62+i*50,l=Math.max(a,1990),r=Math.min(b,2017.75);return `<rect x="${X(a)}" y="${y}" width="${X(b)-X(a)}" height="20" fill="var(--mute)"/>${r>l&&a>=1990?`<rect x="${X(l)}" y="${y}" width="${X(r)-X(l)}" height="20" fill="#101418"/>`:''}<text x="0" y="${y+15}" font-size="13" fill="var(--ink)">${n}</text>`}).join('')+[1980,1990,2000,2010,2020].map(y=>`<text x="${X(y)}" y="234" text-anchor="middle" font-size="14" fill="var(--ink)">${y}</text>`).join('');
+// 52 pairs
+const G=[[33,'両方正解','var(--mute)'],[9,'改善','#ffd84a'],[2,'悪化','#e3201b'],[8,'両方×','var(--line)']];let n=0;
+$('#pair').innerHTML=G.map(([c,l,f])=>{const g0=Math.floor(n/2)*21;let s='';for(let i=0;i<c;i++,n++)s+=`<rect x="${Math.floor(n/2)*21+4}" y="${52+(n%2)*21}" width="18" height="18" fill="${f}"/>`;const i=G.findIndex(g=>g[1]===l),lx=[4,330,424,480][i],ly=i==2?122:40;return s+`<text x="${lx}" y="${ly}" font-size="15" fill="var(--ink)">${l} ${c}</text>`}).join('');
+// frame demo
+const F=[[42],[51,464,112,64,42],[37,334,18,74,54]];
+const frame=k=>{const f=F[k],r=$('#frm');r.style.display=k?'':'none';if(k)['x','y','width','height'].forEach((a,i)=>r.setAttribute(a,f[i+1]));$$('#pick button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));$('#fb').innerHTML=['枠なし','正しい枠','まちがった枠'].map((l,i)=>bar(l,F[i][0],52,i===k)).join('')};
+$('#pick').onclick=e=>{const b=e.target.closest('button');if(b)frame(+b.dataset.f)};frame(2);
+// tabs
+const ids=['highschool','newgrad','datascience'];
+const show=()=>{const h=location.hash.slice(1),v=ids.includes(h)?h:ids[0];ids.forEach(i=>{$('#p-'+i).hidden=i!==v;const t=$('#t-'+i);t.setAttribute('aria-selected',i===v);t.tabIndex=i===v?0:-1})};
+const go=i=>{location.hash=i;show();const m=$('main'),y=m.getBoundingClientRect().top+scrollY-64;if(scrollY>y)scrollTo(0,y)};
+ids.forEach((i,k)=>{const t=$('#t-'+i);t.onclick=()=>go(i);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const j=ids[(k+d+3)%3];go(j);$('#t-'+j).focus()}}});
+addEventListener('hashchange',show);show();
+}</script></body></html>
